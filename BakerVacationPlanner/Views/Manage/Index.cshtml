@@ -1,0 +1,94 @@
+﻿@model BakerVacationPlanner.Models.ManageViewModel
+@{
+    ViewData["Title"] = "Manage Destinations, Accommodations, and Activities";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert alert-warning">@Model.Message</div>
+}
+
+<div class="row mt-4">
+    <!-- ADD SECTION -->
+    <div class="col-md-6 border-end">
+        <h4 class="mb-3">Add</h4>
+
+        <form asp-action="Add" method="post" class="vstack gap-3">
+
+            <!-- Destination Section -->
+            <fieldset class="p-3 border rounded">
+                <legend class="float-none w-auto px-2">Destination</legend>
+                <div class="mb-3">
+                    <label class="form-label">Destination Name</label>
+                    <input asp-for="NewDestination" class="form-control" />
+                </div>
+            </fieldset>
+
+            <!-- Accommodation Section -->
+            <fieldset class="p-3 border rounded">
+                <legend class="float-none w-auto px-2">Accommodation</legend>
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input asp-for="NewAccommodationName" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Phone</label>
+                    <input asp-for="NewAccommodationPhone" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input asp-for="NewAccommodationEmail" class="form-control" />
+                </div>
+            </fieldset>
+
+            <!-- Activity Section -->
+            <fieldset class="p-3 border rounded">
+                <legend class="float-none w-auto px-2">Activity</legend>
+                <div class="mb-3">
+                    <label class="form-label">Activity Name</label>
+                    <input asp-for="NewActivity" class="form-control" />
+                </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary w-100">Add</button>
+        </form>
+    </div>
+
+    <!-- DELETE SECTION -->
+    <div class="col-md-6">
+        <h4 class="mb-3">Delete</h4>
+
+        <form asp-action="Delete" method="post" class="vstack gap-3">
+            <fieldset class="p-3 border rounded">
+                <legend class="float-none w-auto px-2">Destination</legend>
+                <select asp-for="DeleteDestinationId"
+                        asp-items="@(new SelectList(Model.Destinations, "Id", "Name"))"
+                        class="form-select">
+                    <option value="">-- Select Destination --</option>
+                </select>
+            </fieldset>
+
+            <fieldset class="p-3 border rounded">
+                <legend class="float-none w-auto px-2">Accommodation</legend>
+                <select asp-for="DeleteAccommodationId"
+                        asp-items="@(new SelectList(Model.Accommodations, "Id", "Name"))"
+                        class="form-select">
+                    <option value="">-- Select Accommodation --</option>
+                </select>
+            </fieldset>
+
+            <fieldset class="p-3 border rounded">
+                <legend class="float-none w-auto px-2">Activity</legend>
+                <select asp-for="DeleteActivityId"
+                        asp-items="@(new SelectList(Model.Activities, "Id", "Name"))"
+                        class="form-select">
+                    <option value="">-- Select Activity --</option>
+                </select>
+            </fieldset>
+
+            <button type="submit" class="btn btn-danger w-100">Delete</button>
+        </form>
+    </div>
+</div>
