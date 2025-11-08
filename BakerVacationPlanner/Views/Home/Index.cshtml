@@ -1,8 +1,242 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model BakerVacationPlanner.Models.IndexViewModel
+@{
+    ViewData["Title"] = "Baker Vacation Planner Home";
+
+    string ToggleDir(string currentField)
+    {
+        return Model.SortField == currentField && Model.SortDir == "asc" ? "desc" : "asc";
+    }
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-4">
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <strong>@TempData["Message"]</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <h2>Vacation Plans</h2>
+
+    <form method="get" asp-action="Index" class="mb-3">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">Destination</label>
+                <select name="Destination" class="form-control">
+                    <option value="">-- All Destinations --</option>
+                    @foreach (var dest in Model.Destinations)
+                    {
+                        <option value="@dest" selected="@(dest == Model.FilterDestination)">
+                            @dest
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Year</label>
+                <select name="Year" class="form-control">
+                    <option value="">-- All Years --</option>
+                    @foreach (var year in Model.Years)
+                    {
+                        <option value="@year" selected="@(year == Model.FilterYear)">
+                            @year
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-fill">Apply Filter</button>
+                <a asp-action="Index" class="btn btn-secondary flex-fill">Clear</a>
+            </div>
+        </div>
+    </form>
+
+    <table class="table table-striped table-hover shadow-sm rounded">
+        <thead class="table-dark">
+            <tr>
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortField="Destination"
+                       asp-route-sortDir="@ToggleDir("Destination")"
+                       asp-route-Destination="@Model.FilterDestination"
+                       asp-route-Year="@Model.FilterYear"
+                       asp-route-page="@Model.Page"
+                       asp-route-pageSize="@Model.PageSize"
+                       class="text-decoration-none text-white">
+                        Destination
+                        @if (Model.SortField == "Destination")
+                        {
+                            <span>(@(Model.SortDir == "asc" ? "▲" : "▼"))</span>
+                        }
+                    </a>
+                </th>
+
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortField="StartDate"
+                       asp-route-sortDir="@ToggleDir("StartDate")"
+                       asp-route-Destination="@Model.FilterDestination"
+                       asp-route-Year="@Model.FilterYear"
+                       asp-route-page="@Model.Page"
+                       asp-route-pageSize="@Model.PageSize"
+                       class="text-decoration-none text-white">
+                        Start Date
+                        @if (Model.SortField == "StartDate")
+                        {
+                            <span>(@(Model.SortDir == "asc" ? "▲" : "▼"))</span>
+                        }
+                    </a>
+                </th>
+
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortField="EndDate"
+                       asp-route-sortDir="@ToggleDir("EndDate")"
+                       asp-route-Destination="@Model.FilterDestination"
+                       asp-route-Year="@Model.FilterYear"
+                       asp-route-page="@Model.Page"
+                       asp-route-pageSize="@Model.PageSize"
+                       class="text-decoration-none text-white">
+                        End Date
+                        @if (Model.SortField == "EndDate")
+                        {
+                            <span>(@(Model.SortDir == "asc" ? "▲" : "▼"))</span>
+                        }
+                    </a>
+                </th>
+
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortField="Accommodation"
+                       asp-route-sortDir="@ToggleDir("Accommodation")"
+                       asp-route-Destination="@Model.FilterDestination"
+                       asp-route-Year="@Model.FilterYear"
+                       asp-route-page="@Model.Page"
+                       asp-route-pageSize="@Model.PageSize"
+                       class="text-decoration-none text-white">
+                        Accommodation
+                        @if (Model.SortField == "Accommodation")
+                        {
+                            <span>(@(Model.SortDir == "asc" ? "▲" : "▼"))</span>
+                        }
+                    </a>
+                </th>
+
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortField="ThingsToDo"
+                       asp-route-sortDir="@ToggleDir("ThingsToDo")"
+                       asp-route-Destination="@Model.FilterDestination"
+                       asp-route-Year="@Model.FilterYear"
+                       asp-route-page="@Model.Page"
+                       asp-route-pageSize="@Model.PageSize"
+                       class="text-decoration-none text-white">
+                        Things To Do
+                        @if (Model.SortField == "ThingsToDo")
+                        {
+                            <span>(@(Model.SortDir == "asc" ? "▲" : "▼"))</span>
+                        }
+                    </a>
+                </th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model.Rows.Any())
+            {
+                @foreach (var vacation in Model.Rows)
+                {
+                    <tr>
+                        <td>@vacation.Destination</td>
+                        <td>@vacation.StartDate.ToShortDateString()</td>
+                        <td>@vacation.EndDate.ToShortDateString()</td>
+                        <td>@vacation.Accommodation</td>
+                        <td>@vacation.ThingsToDo</td>
+                        <td class="text-end">
+                            <form asp-action="DeleteVacation"
+                                  method="post"
+                                  asp-route-id="@vacation.VacationId"
+                                  onsubmit="return confirm('Are you sure you want to delete this vacation?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center text-muted">No vacations found.</td>
+                </tr>
+            }
+        </tbody>
+
+
+        <tfoot>
+            <tr>
+                <td colspan="5" class="text-center">
+                    <a asp-controller="AddingVacation" asp-action="AddingVacationDetails" class="btn btn-md btn-primary">+ Add New Vacation</a>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            @for (int indexCount = 1; indexCount <= Math.Ceiling((double)Model.TotalRows / Model.PageSize); indexCount++)
+            {
+                if (indexCount == Model.Page)
+                {
+                    <span class="btn btn-primary btn-sm me-1">@indexCount</span>
+                }
+                else
+                {
+                    <a asp-action="Index"
+                       asp-route-page="@indexCount"
+                       asp-route-pageSize="@Model.PageSize"
+                       asp-route-Destination="@Model.FilterDestination"
+                       asp-route-Year="@Model.FilterYear"
+                       asp-route-sortField="@Model.SortField"
+                       asp-route-sortDir="@Model.SortDir"
+                       class="btn btn-outline-primary btn-sm me-1">@indexCount</a>
+                }
+            }
+        </div>
+
+        <form method="get" asp-action="Index" class="d-flex align-items-center gap-2">
+            <input type="hidden" name="Destination" value="@Model.FilterDestination" />
+            <input type="hidden" name="Year" value="@Model.FilterYear" />
+            <input type="hidden" name="sortField" value="@Model.SortField" />
+            <input type="hidden" name="sortDir" value="@Model.SortDir" />
+            <input type="hidden" name="page" value="@Model.Page" />
+
+            <label class="form-label mb-0">Page Size:</label>
+            <select name="pageSize" class="form-select form-select-sm w-auto">
+                @foreach (int size in new[] { 1, 2, 3, 4, 5 })
+                {
+                    <option value="@size" selected="@(size == Model.PageSize)">@size</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-sm btn-primary">Apply</button>
+        </form>
+    </div>
+
+    @section Scripts {
+        <script>
+            const alertEl = document.querySelector('.alert');
+            if (alertEl) {
+                setTimeout(() => {
+                    const alert = bootstrap.Alert.getOrCreateInstance(alertEl);
+                    alert.close();
+                }, 4000);
+            }
+        </script>
+    }
+
+
 </div>
