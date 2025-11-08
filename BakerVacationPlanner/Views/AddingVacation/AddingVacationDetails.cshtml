@@ -1,0 +1,51 @@
+﻿@model BakerVacationPlanner.Models.AddingVacationDetailsViewModel
+@{
+    ViewData["Title"] = "Add Vacation - Details";
+}
+
+<h2 class="mb-3">Add Destination and Dates</h2>
+
+<form asp-action="AddingVacationDetails" method="post" class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="DestinationId" class="form-label"></label>
+        <select asp-for="DestinationId" asp-items="Model.Destinations" class="form-select">
+            <option value="">-- Select Destination --</option>
+        </select>
+        <span asp-validation-for="DestinationId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="AccommodationId" class="form-label"></label>
+        <select asp-for="AccommodationId" asp-items="Model.Accommodations" class="form-select">
+            <option value="">-- Select Accommodation --</option>
+        </select>
+        <span asp-validation-for="AccommodationId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="StartDate" class="form-label"></label>
+        <input asp-for="StartDate" class="form-control" />
+        <span asp-validation-for="StartDate" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="EndDate" class="form-label"></label>
+        <input asp-for="EndDate" class="form-control" />
+        <span asp-validation-for="EndDate" class="text-danger"></span>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Next</button>
+
+        <!-- Cancel posts to dedicated action -->
+        <button type="submit"
+                formaction="@(Url.Action("CancelFromStep1","AddingVacation"))"
+                class="btn btn-outline-secondary">
+            Cancel
+        </button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
