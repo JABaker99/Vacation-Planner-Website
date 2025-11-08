@@ -1,7 +1,14 @@
+using BakerVacationPlanner.Models;
+using Microsoft.EntityFrameworkCore;
+
+// Add services to the container.
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddDbContext<VacationPlannerContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("VacationPlannerProjectContext")));
 
 var app = builder.Build();
 
@@ -21,8 +28,8 @@ app.UseAuthorization();
 app.MapStaticAssets();
 
 app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+        name: "default",
+        pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 
