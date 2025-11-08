@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BakerVacationPlanner.Migrations
 {
     [DbContext(typeof(VacationPlannerContext))]
-    [Migration("20251108211628_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20251108215620_AddedNewFeature")]
+    partial class AddedNewFeature
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
